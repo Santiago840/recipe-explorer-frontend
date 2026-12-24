@@ -1,0 +1,26 @@
+
+.favorites {
+  max-width: 1200px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 65px 30px;
+}
+
+.favorites__eyebrow {
+  color: #d98245;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.favorites__title {
+  color: #263b2d;
+  font-size: 40px;
+}
+
+.favorites__empty {
+  margin-top: 50px;
+  color: #777;
+  line-height: 1.7;
+  text-align: center;
+}

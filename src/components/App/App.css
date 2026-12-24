@@ -1,0 +1,28 @@
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+.app__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.app__main h1 {
+  margin: 0 0 16px;
+  font-size: 42px;
+}
+
+.app__main p {
+  margin: 0;
+  font-size: 18px;
+  color: #666;
+}
