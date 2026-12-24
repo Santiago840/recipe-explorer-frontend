@@ -5,10 +5,12 @@ import {
   getRecipesByCategory,
 } from "../../utils/api";
 import RecipeList from "../RecipeList/RecipeList";
+import Preloader from "../Preloader/Preloader";
+import SearchForm from "../SearchForm/SearchForm";
+import About from "../About/About";
 import "./Main.css";
 
 function Main({ favorites, onToggleFavorite }) {
-  const [query, setQuery] = useState("");
   const [recipes, setRecipes] = useState([]);
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -21,36 +23,30 @@ function Main({ favorites, onToggleFavorite }) {
       .catch(() => setError("No pudimos cargar las categorías."));
   }, []);
 
-  function handleSearch(event) {
-    event.preventDefault();
-
-    if (!query.trim()) {
-      setError("Escribe el nombre de una receta.");
-      setRecipes([]);
-      return;
-    }
-
-    setSelectedCategory("");
+  function handleSearch(query) {
     setIsLoading(true);
     setError("");
+    setSelectedCategory("");
 
     searchRecipes(query)
       .then((data) => {
         setRecipes(data);
 
         if (data.length === 0) {
-          setError("No encontramos recetas con ese nombre.");
+          setError("No encontramos recetas con esa búsqueda.");
         }
       })
-      .catch(() => {
-        setError("Ocurrió un error al buscar recetas.");
+      .catch((err) => {
+        setRecipes([]);
+        setError(err.message);
       })
-      .finally(() => setIsLoading(false));
+      .finally(() => {
+        setIsLoading(false);
+      });
   }
 
   function handleCategory(category) {
     setSelectedCategory(category);
-    setQuery("");
     setIsLoading(true);
     setError("");
 
@@ -62,95 +58,84 @@ function Main({ favorites, onToggleFavorite }) {
           setError("No encontramos recetas en esta categoría.");
         }
       })
-      .catch(() => {
-        setError("No pudimos cargar las recetas.");
+      .catch((err) => {
+        setRecipes([]);
+        setError(err.message);
       })
       .finally(() => setIsLoading(false));
   }
 
   return (
-    <main className="main">
-      <section className="main__hero">
-        <p className="main__eyebrow">COCINA · DESCUBRE · DISFRUTA</p>
+    <>
+      <main className="main">
+        <section className="main__hero">
+          <p className="main__eyebrow">COCINA · DESCUBRE · DISFRUTA</p>
 
-        <h1 className="main__title">
-          Encuentra tu próxima
-          <span> receta favorita</span>
-        </h1>
+          <h1 className="main__title">
+            Encuentra tu próxima
+            <span> receta favorita</span>
+          </h1>
 
-        <p className="main__description">
-          Explora deliciosas recetas, descubre nuevos sabores y encuentra
-          inspiración para cocinar todos los días.
-        </p>
-
-        <form className="main__search" onSubmit={handleSearch}>
-          <input
-            className="main__search-input"
-            type="search"
-            placeholder="¿Qué te gustaría cocinar?"
-            aria-label="Buscar recetas"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-
-          <button
-            className="main__search-button"
-            type="submit"
-            disabled={isLoading}
-          >
-            {isLoading ? "Buscando..." : "Buscar recetas"}
-          </button>
-        </form>
-      </section>
-
-      <section className="main__recipes">
-        <p className="main__eyebrow">EXPLORA POR TIPO DE COMIDA</p>
-        <h2>Categorías</h2>
-
-        <div className="main__categories">
-          {categories.map((category) => (
-            <button
-              className={`main__category ${
-                selectedCategory === category.strCategory
-                  ? "main__category_active"
-                  : ""
-              }`}
-              key={category.strCategory}
-              type="button"
-              onClick={() => handleCategory(category.strCategory)}
-              disabled={isLoading}
-            >
-              {category.strCategory}
-            </button>
-          ))}
-        </div>
-
-        <div className="main__recipes-heading">
-          <div>
-            <p className="main__eyebrow">INSPIRACIÓN PARA TI</p>
-            <h2>{selectedCategory || "Descubre nuevas recetas"}</h2>
-          </div>
-        </div>
-
-        {isLoading && <p className="main__message">Cargando recetas...</p>}
-
-        {error && <p className="main__message">{error}</p>}
-
-        {!isLoading && recipes.length > 0 && (
-          <RecipeList
-            recipes={recipes}
-            favorites={favorites}
-            onToggleFavorite={onToggleFavorite}
-          />
-        )}
-
-        {!isLoading && !error && recipes.length === 0 && (
-          <p className="main__message">
-            Busca una receta o selecciona una categoría.
+          <p className="main__description">
+            Explora deliciosas recetas, descubre nuevos sabores y encuentra
+            inspiración para cocinar todos los días.
           </p>
-        )}
-      </section>
-    </main>
+
+          <SearchForm onSearch={handleSearch} isLoading={isLoading} />
+        </section>
+
+        <section className="main__recipes">
+          <p className="main__eyebrow">EXPLORA POR TIPO DE COMIDA</p>
+          <h2>Categorías</h2>
+
+          <div className="main__categories">
+            {categories.map((category) => (
+              <button
+                className={`main__category ${
+                  selectedCategory === category.strCategory
+                    ? "main__category--active"
+                    : ""
+                }`}
+                key={category.strCategory}
+                type="button"
+                onClick={() => handleCategory(category.strCategory)}
+                disabled={isLoading}
+                aria-pressed={selectedCategory === category.strCategory}
+              >
+                {category.strCategory}
+              </button>
+            ))}
+          </div>
+
+          <div className="main__recipes-heading">
+            <div>
+              <p className="main__eyebrow">INSPIRACIÓN PARA TI</p>
+              <h2>{selectedCategory || "Descubre nuevas recetas"}</h2>
+            </div>
+          </div>
+
+          {isLoading && <Preloader />}
+
+          {error && <p className="main__message">{error}</p>}
+
+          {!isLoading && recipes.length > 0 && (
+            <RecipeList
+              recipes={recipes}
+              favorites={favorites}
+              onToggleFavorite={onToggleFavorite}
+            />
+          )}
+
+          {!isLoading && !error && recipes.length === 0 && (
+            <p className="main__message">
+              Busca una receta o selecciona una categoría.
+            </p>
+          )}
+        </section>
+      </main>
+
+      <About />
+    </>
   );
 }
 

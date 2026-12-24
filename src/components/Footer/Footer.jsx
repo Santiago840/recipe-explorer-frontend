@@ -6,7 +6,11 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="footer__content">
-        <Link className="footer__logo" to="/">
+        <Link
+          className="footer__logo"
+          to="/"
+          aria-label="Recipe Explorer, ir al inicio"
+        >
           Recipe<span>Explorer</span>
         </Link>
 
@@ -15,7 +19,10 @@ function Footer() {
           todos los días.
         </p>
 
-        <nav className="footer__navigation">
+        <nav
+          className="footer__navigation"
+          aria-label="Navegación del pie de página"
+        >
           <Link to="/">Inicio</Link>
           <Link to="/favorites">Favoritos</Link>
         </nav>

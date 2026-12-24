@@ -1,31 +1,57 @@
-
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { getRecipeById } from '../../utils/api';
-import './RecipeDetails.css';
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { getRecipeById } from "../../utils/api";
+import Preloader from "../../components/Preloader/Preloader";
+import "./RecipeDetails.css";
 
 function RecipeDetails() {
   const { id } = useParams();
   const [recipe, setRecipe] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    setIsLoading(true);
-    setError('');
+    let isActive = true;
 
     getRecipeById(id)
-      .then((data) => setRecipe(data))
-      .catch(() => setError('No pudimos cargar esta receta.'))
-      .finally(() => setIsLoading(false));
+      .then((data) => {
+        if (isActive) {
+          setRecipe(data);
+          setError("");
+        }
+      })
+      .catch(() => {
+        if (isActive) {
+          setRecipe(null);
+          setError("No pudimos cargar esta receta.");
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
   }, [id]);
 
   if (isLoading) {
-    return <p className="recipe-details__message">Cargando receta...</p>;
+    return <Preloader />;
   }
 
   if (error || !recipe) {
-    return <p className="recipe-details__message">{error || 'Receta no encontrada.'}</p>;
+    return (
+      <main className="recipe-details">
+        <p className="recipe-details__message" role="alert">
+          {error || "Receta no encontrada."}
+        </p>
+        <Link className="recipe-details__back" to="/">
+          ← Volver a las recetas
+        </Link>
+      </main>
+    );
   }
 
   const ingredients = Array.from({ length: 20 }, (_, index) => {
@@ -47,38 +73,62 @@ function RecipeDetails() {
         <img
           className="recipe-details__image"
           src={recipe.strMealThumb}
-          alt={recipe.strMeal}
+          alt={`Preparación de ${recipe.strMeal}`}
+          loading="eager"
+          decoding="async"
         />
 
         <div className="recipe-details__intro">
           <p className="recipe-details__category">
-            {recipe.strCategory}
+            {recipe.strCategory || "Receta"}
           </p>
 
           <h1>{recipe.strMeal}</h1>
 
-          <p>Cocina: {recipe.strArea}</p>
+          <p>Cocina: {recipe.strArea || "No especificada"}</p>
         </div>
       </div>
 
-      <section className="recipe-details__section">
-        <h2>Ingredientes</h2>
+      <section
+        className="recipe-details__section"
+        aria-labelledby="recipe-ingredients"
+      >
+        <h2 id="recipe-ingredients">Ingredientes</h2>
 
-        <ul>
-          {ingredients.map((item, index) => (
-            <li key={`${item.ingredient}-${index}`}>
-              {item.measure} {item.ingredient}
-            </li>
-          ))}
-        </ul>
+        {ingredients.length > 0 ? (
+          <ul>
+            {ingredients.map((item, index) => (
+              <li key={`${item.ingredient}-${index}`}>
+                {item.measure?.trim()} {item.ingredient}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No hay ingredientes disponibles.</p>
+        )}
       </section>
 
-      <section className="recipe-details__section">
-        <h2>Preparación</h2>
+      <section
+        className="recipe-details__section"
+        aria-labelledby="recipe-instructions"
+      >
+        <h2 id="recipe-instructions">Preparación</h2>
+
         <p className="recipe-details__instructions">
-          {recipe.strInstructions}
+          {recipe.strInstructions || "No hay instrucciones disponibles."}
         </p>
       </section>
+
+      {recipe.strYoutube && (
+        <a
+          className="recipe-details__video"
+          href={recipe.strYoutube}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver video de preparación
+        </a>
+      )}
     </main>
   );
 }

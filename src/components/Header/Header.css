@@ -1,10 +1,10 @@
 
 .header {
-  width: 100%;
-  min-height: 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  min-height: 80px;
   padding: 16px 6%;
   background-color: #fffdf8;
   border-bottom: 1px solid #eee9df;
@@ -15,54 +15,37 @@
   font-size: 25px;
   font-weight: 800;
   text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
 }
 
 .header__logo span {
   color: #d98245;
 }
 
-.header__navigation {
-  display: flex;
-  align-items: center;
-  gap: 32px;
+.header__logo:hover {
+  opacity: 0.8;
 }
 
-.header__link {
-  color: #555;
-  font-size: 15px;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.header__link:hover,
-.header__link_active {
-  color: #d98245;
-}
-
-.header__login-button {
-  padding: 11px 20px;
-  color: white;
-  background-color: #263b2d;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.header__login-button:hover {
-  background-color: #3d5b45;
+.header__logo:focus-visible {
+  outline: 2px solid #d98245;
+  outline-offset: 5px;
 }
 
 @media screen and (max-width: 650px) {
   .header {
     flex-wrap: wrap;
     gap: 16px;
+    padding: 16px 20px;
   }
 
-  .header__navigation {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 20px;
+  .header__logo {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__logo {
+    transition: none;
   }
 }

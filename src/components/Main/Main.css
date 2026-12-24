@@ -42,42 +42,14 @@
   line-height: 1.6;
 }
 
-.main__search {
-  display: flex;
-  width: 100%;
-  max-width: 600px;
-  gap: 10px;
-  padding: 8px;
-  background-color: white;
-  border: 1px solid #eee9df;
-  border-radius: 12px;
-}
-
-.main__search-input {
-  flex: 1;
-  min-width: 0;
-  padding: 12px;
-  border: none;
-  outline: none;
-}
-
-.main__search-button {
-  padding: 13px 20px;
-  color: white;
-  background-color: #263b2d;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.main__search-button:hover {
-  background-color: #3d5b45;
-}
-
 .main__recipes {
   max-width: 1200px;
   margin: 0 auto;
   padding: 70px 30px;
+}
+
+.main__recipes-heading {
+  margin-top: 20px;
 }
 
 .main__recipes-heading h2 {
@@ -85,43 +57,6 @@
   color: #263b2d;
   font-size: 32px;
 }
-
-.main__placeholder {
-  margin-top: 35px;
-  color: #777;
-  text-align: center;
-}
-
-@media screen and (max-width: 600px) {
-  .main__hero {
-    padding: 65px 20px;
-  }
-
-  .main__search {
-    flex-direction: column;
-  }
-
-  .main__search-button {
-    width: 100%;
-  }
-
-  .main__recipes {
-    padding: 50px 20px;
-  }
-}
-
-.main__message {
-  margin-top: 35px;
-  color: #777;
-  text-align: center;
-  line-height: 1.5;
-}
-
-.main__search-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 
 .main__categories {
   display: flex;
@@ -137,23 +72,31 @@
   border: 1px solid #e8dfd0;
   border-radius: 25px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
 }
 
-.main__category:hover,
-.main__category_active {
+.main__category:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.main__category--active {
   color: #fff;
   background-color: #263b2d;
   border-color: #263b2d;
 }
 
+.main__category:focus-visible {
+  outline: 2px solid #d98245;
+  outline-offset: 3px;
+}
+
 .main__category:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-
-.main__recipes-heading {
-  margin-top: 20px;
 }
 
 .main__message {
@@ -163,3 +106,22 @@
   line-height: 1.5;
 }
 
+@media screen and (max-width: 600px) {
+  .main__hero {
+    padding: 65px 20px;
+  }
+
+  .main__recipes {
+    padding: 50px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main__category {
+    transition: none;
+  }
+
+  .main__category:hover {
+    transform: none;
+  }
+}

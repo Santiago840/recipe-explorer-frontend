@@ -1,12 +1,18 @@
 
 .favorites {
+  width: 100%;
   max-width: 1200px;
   min-height: 70vh;
   margin: 0 auto;
   padding: 65px 30px;
 }
 
+.favorites__header {
+  margin-bottom: 35px;
+}
+
 .favorites__eyebrow {
+  margin: 0 0 15px;
   color: #d98245;
   font-size: 12px;
   font-weight: 700;
@@ -14,13 +20,42 @@
 }
 
 .favorites__title {
+  margin: 0;
   color: #263b2d;
-  font-size: 40px;
+  font-size: clamp(32px, 5vw, 40px);
+}
+
+.favorites__description {
+  margin: 15px 0 0;
+  color: #777;
+  line-height: 1.6;
 }
 
 .favorites__empty {
   margin-top: 50px;
+  padding: 45px 25px;
   color: #777;
+  background-color: #f5f0e6;
+  border-radius: 14px;
   line-height: 1.7;
   text-align: center;
+}
+
+.favorites__empty p {
+  margin: 8px 0;
+}
+
+@media screen and (max-width: 600px) {
+  .favorites {
+    padding: 45px 20px;
+  }
+
+  .favorites__header {
+    margin-bottom: 25px;
+  }
+
+  .favorites__empty {
+    margin-top: 35px;
+    padding: 35px 20px;
+  }
 }

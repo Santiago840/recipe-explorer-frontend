@@ -1,30 +1,20 @@
-import { Link } from "react-router-dom";
-import "./Header.css";
+
+import { Link } from 'react-router-dom';
+import Navigation from '../Navigation/Navigation';
+import './Header.css';
 
 function Header() {
   return (
     <header className="header">
-      <Link className="header__logo" to="/">
+      <Link
+        className="header__logo"
+        to="/"
+        aria-label="Recipe Explorer, ir al inicio"
+      >
         Recipe<span>Explorer</span>
       </Link>
 
-      <nav className="header__navigation">
-        <Link className="header__link" to="/">
-          Inicio
-        </Link>
-
-        <Link className="header__link" to="/">
-          Explorar
-        </Link>
-
-        <Link className="header__link" to="/favorites">
-          Favoritos
-        </Link>
-      </nav>
-
-      <button className="header__login-button" type="button">
-        Iniciar sesión
-      </button>
+      <Navigation />
     </header>
   );
 }

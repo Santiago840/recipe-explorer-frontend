@@ -1,5 +1,6 @@
 
 .recipe-details {
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
   padding: 40px 25px 70px;
@@ -10,30 +11,51 @@
   display: inline-block;
   margin-bottom: 30px;
   color: #d98245;
+  font-weight: 600;
   text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.recipe-details__back:hover {
+  color: #b96832;
+}
+
+.recipe-details__back:focus-visible,
+.recipe-details__video:focus-visible {
+  outline: 2px solid #d98245;
+  outline-offset: 4px;
 }
 
 .recipe-details__header {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 35px;
 }
 
 .recipe-details__image {
+  display: block;
   width: 100%;
-  border-radius: 16px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: 16px;
 }
 
 .recipe-details__intro h1 {
+  margin: 15px 0;
   font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.2;
+}
+
+.recipe-details__intro p {
+  line-height: 1.6;
 }
 
 .recipe-details__category {
   color: #d98245;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .recipe-details__section {
@@ -42,7 +64,13 @@
 }
 
 .recipe-details__section h2 {
+  margin-bottom: 20px;
   color: #263b2d;
+  font-size: 28px;
+}
+
+.recipe-details__section ul {
+  padding-left: 25px;
 }
 
 .recipe-details__section li {
@@ -50,17 +78,61 @@
 }
 
 .recipe-details__instructions {
-  white-space: pre-line;
   color: #555;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.recipe-details__video {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 22px;
+  color: #fff;
+  background-color: #263b2d;
+  border-radius: 8px;
+  text-decoration: none;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.recipe-details__video:hover {
+  background-color: #3d5b45;
+  transform: translateY(-2px);
 }
 
 .recipe-details__message {
   padding: 50px 20px;
   text-align: center;
+  line-height: 1.6;
 }
 
 @media screen and (max-width: 650px) {
+  .recipe-details {
+    padding: 30px 20px 50px;
+  }
+
   .recipe-details__header {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .recipe-details__section {
+    margin-top: 35px;
+  }
+
+  .recipe-details__section h2 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-details__back,
+  .recipe-details__video {
+    transition: none;
+  }
+
+  .recipe-details__video:hover {
+    transform: none;
   }
 }
