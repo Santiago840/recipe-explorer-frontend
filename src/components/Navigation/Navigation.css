@@ -1,0 +1,23 @@
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navigation__link {
+  color: #555;
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navigation__link:hover,
+.navigation__link.active {
+  color: #d98245;
+}
+
+@media screen and (max-width: 650px) {
+  .navigation {
+    gap: 20px;
+  }
+}

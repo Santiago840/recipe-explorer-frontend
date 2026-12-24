@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Navigation from "../Navigation/Navigation";
 import "./Header.css";
 
 function Header() {
@@ -8,19 +9,7 @@ function Header() {
         Recipe<span>Explorer</span>
       </Link>
 
-      <nav className="header__navigation">
-        <Link className="header__link" to="/">
-          Inicio
-        </Link>
-
-        <Link className="header__link" to="/">
-          Explorar
-        </Link>
-
-        <Link className="header__link" to="/favorites">
-          Favoritos
-        </Link>
-      </nav>
+      <Navigation />
 
       <button className="header__login-button" type="button">
         Iniciar sesión

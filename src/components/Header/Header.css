@@ -21,12 +21,6 @@
   color: #d98245;
 }
 
-.header__navigation {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-
 .header__link {
   color: #555;
   font-size: 15px;
@@ -57,12 +51,5 @@
   .header {
     flex-wrap: wrap;
     gap: 16px;
-  }
-
-  .header__navigation {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 20px;
   }
 }

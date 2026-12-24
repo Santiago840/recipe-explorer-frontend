@@ -1,0 +1,42 @@
+.about {
+  width: 100%;
+  padding: 70px 6%;
+  background-color: #fff8ef;
+}
+
+.about__content {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about__eyebrow {
+  margin: 0 0 14px;
+  color: #d98245;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.about__title {
+  margin: 0 0 20px;
+  color: #263b2d;
+  font-size: 32px;
+}
+
+.about__description {
+  margin: 0;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+@media screen and (max-width: 650px) {
+  .about {
+    padding: 50px 6%;
+  }
+
+  .about__title {
+    font-size: 25px;
+  }
+}

@@ -6,6 +6,7 @@ import {
 } from "../../utils/api";
 import RecipeList from "../RecipeList/RecipeList";
 import "./Main.css";
+import About from '../About/About';
 
 function Main({ favorites, onToggleFavorite }) {
   const [query, setQuery] = useState("");
