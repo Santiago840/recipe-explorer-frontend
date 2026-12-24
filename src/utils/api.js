@@ -1,25 +1,19 @@
-
 const BASE_URL = 'https://www.themealdb.com/api/json/v1/1';
+
+const ERROR_MESSAGE =
+  'Lo sentimos, algo ha salido mal durante la solicitud. Es posible que haya un problema de conexión o que el servidor no funcione. Por favor, inténtalo más tarde.';
 
 function request(endpoint) {
   return fetch(`${BASE_URL}${endpoint}`)
     .then((response) => {
       if (!response.ok) {
-        throw new Error('Error al conectar con el servidor de recetas.');
+        throw new Error(ERROR_MESSAGE);
       }
 
       return response.json();
     })
-    .catch((error) => {
-      if (error instanceof SyntaxError) {
-        throw new Error('El servidor devolvió una respuesta no válida.');
-      }
-
-      if (error instanceof TypeError) {
-        throw new Error('No pudimos conectar con el servidor. Revisa tu conexión.');
-      }
-
-      throw error;
+    .catch(() => {
+      throw new Error(ERROR_MESSAGE);
     });
 }
 

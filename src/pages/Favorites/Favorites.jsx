@@ -1,4 +1,3 @@
-
 import RecipeList from '../../components/RecipeList/RecipeList';
 import './Favorites.css';
 
@@ -21,6 +20,7 @@ function Favorites({ favorites, onToggleFavorite }) {
 
       {favorites.length > 0 ? (
         <RecipeList
+          key={favorites.map((recipe) => recipe.idMeal).join('-')}
           recipes={favorites}
           favorites={favorites}
           onToggleFavorite={onToggleFavorite}

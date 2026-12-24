@@ -37,6 +37,7 @@ function Main({ favorites, onToggleFavorite }) {
         }
       })
       .catch((err) => {
+        setRecipes([]);
         setError(err.message);
       })
       .finally(() => {
@@ -57,8 +58,9 @@ function Main({ favorites, onToggleFavorite }) {
           setError("No encontramos recetas en esta categoría.");
         }
       })
-      .catch(() => {
-        setError("No pudimos cargar las recetas.");
+      .catch((err) => {
+        setRecipes([]);
+        setError(err.message);
       })
       .finally(() => setIsLoading(false));
   }
