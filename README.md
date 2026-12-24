@@ -1,3 +1,7 @@
+## Demo en vivo
+
+**Aplicación desplegada:** [Recipe Explorer](https://recipe-explorer-frontend-seven.vercel.app/)
+
 # Recipe Explorer
 
 Aplicación web desarrollada con React que permite descubrir recetas de cocina de diferentes partes del mundo. Los usuarios pueden buscar recetas, explorar categorías, consultar ingredientes e instrucciones de preparación y guardar sus recetas favoritas.
