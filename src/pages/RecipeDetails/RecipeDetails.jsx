@@ -7,7 +7,8 @@ import "./RecipeDetails.css";
 function RecipeDetails() {
   const { id } = useParams();
   const [recipe, setRecipe] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [loadingId, setLoadingId] = useState(id);
+  const isLoading = loadingId !== id;
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -28,7 +29,7 @@ function RecipeDetails() {
       })
       .finally(() => {
         if (isActive) {
-          setIsLoading(false);
+          setLoadingId(id);
         }
       });
 

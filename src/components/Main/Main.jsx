@@ -33,7 +33,7 @@ function Main({ favorites, onToggleFavorite }) {
         setRecipes(data);
 
         if (data.length === 0) {
-          setError("No encontramos recetas con esa búsqueda.");
+          setError("No se ha encontrado nada.");
         }
       })
       .catch((err) => {
@@ -55,7 +55,7 @@ function Main({ favorites, onToggleFavorite }) {
         setRecipes(data);
 
         if (data.length === 0) {
-          setError("No encontramos recetas en esta categoría.");
+          setError("No se ha encontrado nada.");
         }
       })
       .catch((err) => {
@@ -120,6 +120,7 @@ function Main({ favorites, onToggleFavorite }) {
 
           {!isLoading && recipes.length > 0 && (
             <RecipeList
+              key={`${selectedCategory}-${recipes.map((recipe) => recipe.idMeal).join("-")}`}
               recipes={recipes}
               favorites={favorites}
               onToggleFavorite={onToggleFavorite}
