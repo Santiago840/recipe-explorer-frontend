@@ -7,6 +7,7 @@ import RecipeDetails from '../../pages/RecipeDetails/RecipeDetails';
 import Favorites from '../../pages/Favorites/Favorites';
 import './App.css';
 import Footer from '../Footer/Footer';
+import NotFound from '../../pages/NotFound/NotFound';
 
 function App() {
   const [favorites, setFavorites] = useState(() => {
@@ -64,7 +65,7 @@ function App() {
           }
         />
 
-        <Route path="*" element={<h1>Página no encontrada</h1>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     <Footer/>
     </div>

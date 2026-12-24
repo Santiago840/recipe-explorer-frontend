@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getRecipeById } from '../../utils/api';
+import Preloader from '../../components/Preloader/Preloader';
 import './RecipeDetails.css';
 
 function RecipeDetails() {
@@ -11,21 +12,41 @@ function RecipeDetails() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    setIsLoading(true);
-    setError('');
+    let isActive = true;
 
     getRecipeById(id)
-      .then((data) => setRecipe(data))
-      .catch(() => setError('No pudimos cargar esta receta.'))
-      .finally(() => setIsLoading(false));
+      .then((data) => {
+        if (isActive) {
+          setRecipe(data);
+          setError('');
+        }
+      })
+      .catch(() => {
+        if (isActive) {
+          setError('No pudimos cargar esta receta.');
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
   }, [id]);
 
   if (isLoading) {
-    return <p className="recipe-details__message">Cargando receta...</p>;
+    return <Preloader />;
   }
 
   if (error || !recipe) {
-    return <p className="recipe-details__message">{error || 'Receta no encontrada.'}</p>;
+    return (
+      <p className="recipe-details__message">
+        {error || 'Receta no encontrada.'}
+      </p>
+    );
   }
 
   const ingredients = Array.from({ length: 20 }, (_, index) => {
