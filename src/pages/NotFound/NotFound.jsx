@@ -1,10 +1,13 @@
+
 import { Link } from 'react-router-dom';
 import './NotFound.css';
 
 function NotFound() {
   return (
     <main className="not-found">
-      <p className="not-found__code">404</p>
+      <p className="not-found__code" aria-hidden="true">
+        404
+      </p>
 
       <h1 className="not-found__title">
         ¡Ups! Esta receta no existe.

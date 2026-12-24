@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import './SearchForm.css';
 
@@ -7,21 +8,34 @@ function SearchForm({ onSearch, isLoading }) {
   function handleSubmit(event) {
     event.preventDefault();
 
-    if (!query.trim()) {
+    const searchQuery = query.trim();
+
+    if (!searchQuery) {
       return;
     }
 
-    onSearch(query.trim());
+    onSearch(searchQuery);
   }
 
   return (
-    <form className="search-form" onSubmit={handleSubmit}>
+    <form
+      className="search-form"
+      onSubmit={handleSubmit}
+      aria-busy={isLoading}
+    >
+      <label className="search-form__label" htmlFor="recipe-search">
+        Buscar recetas
+      </label>
+
       <input
         className="search-form__input"
-        type="text"
+        id="recipe-search"
+        name="query"
+        type="search"
         placeholder="Busca una receta o ingrediente..."
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        required
       />
 
       <button
@@ -29,7 +43,7 @@ function SearchForm({ onSearch, isLoading }) {
         type="submit"
         disabled={isLoading || !query.trim()}
       >
-        Buscar
+        {isLoading ? 'Buscando...' : 'Buscar'}
       </button>
     </form>
   );

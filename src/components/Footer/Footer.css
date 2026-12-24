@@ -18,10 +18,15 @@
   font-size: 25px;
   font-weight: 800;
   text-decoration: none;
+  transition: opacity 0.3s ease;
 }
 
 .footer__logo span {
   color: #e5a16e;
+}
+
+.footer__logo:hover {
+  opacity: 0.8;
 }
 
 .footer__description {
@@ -32,16 +37,25 @@
 
 .footer__navigation {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 25px;
 }
 
 .footer__navigation a {
   color: #fffdf8;
   text-decoration: none;
+  transition: color 0.3s ease;
 }
 
 .footer__navigation a:hover {
   color: #e5a16e;
+}
+
+.footer__logo:focus-visible,
+.footer__navigation a:focus-visible {
+  outline: 2px solid #e5a16e;
+  outline-offset: 5px;
 }
 
 .footer__bottom {
@@ -55,10 +69,21 @@
   font-size: 13px;
 }
 
+.footer__bottom p {
+  margin: 0;
+}
+
 @media screen and (max-width: 600px) {
   .footer__bottom {
     flex-direction: column;
     align-items: center;
     text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__logo,
+  .footer__navigation a {
+    transition: none;
   }
 }

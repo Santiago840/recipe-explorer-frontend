@@ -4,7 +4,10 @@ import './RecipeList.css';
 
 function RecipeList({ recipes, favorites, onToggleFavorite }) {
   return (
-    <div className="recipe-list">
+    <section
+      className="recipe-list"
+      aria-label="Listado de recetas"
+    >
       {recipes.map((recipe) => (
         <RecipeCard
           key={recipe.idMeal}
@@ -15,7 +18,7 @@ function RecipeList({ recipes, favorites, onToggleFavorite }) {
           onToggleFavorite={onToggleFavorite}
         />
       ))}
-    </div>
+    </section>
   );
 }
 

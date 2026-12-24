@@ -12,7 +12,9 @@ function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
         <img
           className="recipe-card__image"
           src={recipe.strMealThumb}
-          alt={recipe.strMeal}
+          alt={`Preparación de ${recipe.strMeal}`}
+          loading="lazy"
+          decoding="async"
         />
 
         <div className="recipe-card__content">
@@ -32,11 +34,16 @@ function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
 
       <button
         className={`recipe-card__favorite ${
-          isFavorite ? 'recipe-card__favorite_active' : ''
+          isFavorite ? 'recipe-card__favorite--active' : ''
         }`}
         type="button"
         onClick={() => onToggleFavorite(recipe)}
-        aria-label={isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+        aria-label={
+          isFavorite
+            ? `Quitar ${recipe.strMeal} de favoritos`
+            : `Agregar ${recipe.strMeal} a favoritos`
+        }
+        aria-pressed={isFavorite}
       >
         {isFavorite ? '♥' : '♡'}
       </button>

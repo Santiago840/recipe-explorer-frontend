@@ -1,40 +1,39 @@
-
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import {
   searchRecipes,
   getCategories,
   getRecipesByCategory,
-} from '../../utils/api';
-import RecipeList from '../RecipeList/RecipeList';
-import Preloader from '../Preloader/Preloader';
-import SearchForm from '../SearchForm/SearchForm';
-import About from '../About/About';
-import './Main.css';
+} from "../../utils/api";
+import RecipeList from "../RecipeList/RecipeList";
+import Preloader from "../Preloader/Preloader";
+import SearchForm from "../SearchForm/SearchForm";
+import About from "../About/About";
+import "./Main.css";
 
 function Main({ favorites, onToggleFavorite }) {
   const [recipes, setRecipes] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
     getCategories()
       .then((data) => setCategories(data))
-      .catch(() => setError('No pudimos cargar las categorías.'));
+      .catch(() => setError("No pudimos cargar las categorías."));
   }, []);
 
   function handleSearch(query) {
     setIsLoading(true);
-    setError('');
-    setSelectedCategory('');
+    setError("");
+    setSelectedCategory("");
 
     searchRecipes(query)
       .then((data) => {
         setRecipes(data);
 
         if (data.length === 0) {
-          setError('No encontramos recetas con esa búsqueda.');
+          setError("No encontramos recetas con esa búsqueda.");
         }
       })
       .catch((err) => {
@@ -48,18 +47,18 @@ function Main({ favorites, onToggleFavorite }) {
   function handleCategory(category) {
     setSelectedCategory(category);
     setIsLoading(true);
-    setError('');
+    setError("");
 
     getRecipesByCategory(category)
       .then((data) => {
         setRecipes(data);
 
         if (data.length === 0) {
-          setError('No encontramos recetas en esta categoría.');
+          setError("No encontramos recetas en esta categoría.");
         }
       })
       .catch(() => {
-        setError('No pudimos cargar las recetas.');
+        setError("No pudimos cargar las recetas.");
       })
       .finally(() => setIsLoading(false));
   }
@@ -80,10 +79,7 @@ function Main({ favorites, onToggleFavorite }) {
             inspiración para cocinar todos los días.
           </p>
 
-          <SearchForm
-            onSearch={handleSearch}
-            isLoading={isLoading}
-          />
+          <SearchForm onSearch={handleSearch} isLoading={isLoading} />
         </section>
 
         <section className="main__recipes">
@@ -95,13 +91,14 @@ function Main({ favorites, onToggleFavorite }) {
               <button
                 className={`main__category ${
                   selectedCategory === category.strCategory
-                    ? 'main__category_active'
-                    : ''
+                    ? "main__category--active"
+                    : ""
                 }`}
                 key={category.strCategory}
                 type="button"
                 onClick={() => handleCategory(category.strCategory)}
                 disabled={isLoading}
+                aria-pressed={selectedCategory === category.strCategory}
               >
                 {category.strCategory}
               </button>
@@ -111,7 +108,7 @@ function Main({ favorites, onToggleFavorite }) {
           <div className="main__recipes-heading">
             <div>
               <p className="main__eyebrow">INSPIRACIÓN PARA TI</p>
-              <h2>{selectedCategory || 'Descubre nuevas recetas'}</h2>
+              <h2>{selectedCategory || "Descubre nuevas recetas"}</h2>
             </div>
           </div>
 

@@ -1,3 +1,4 @@
+
 .preloader {
   display: flex;
   flex-direction: column;
@@ -25,5 +26,11 @@
 @keyframes preloader-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader__spinner {
+    animation: none;
   }
 }

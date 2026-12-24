@@ -1,3 +1,4 @@
+
 .navigation {
   display: flex;
   align-items: center;
@@ -8,7 +9,7 @@
   color: #555;
   font-size: 15px;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.3s ease;
 }
 
 .navigation__link:hover,
@@ -16,8 +17,20 @@
   color: #d98245;
 }
 
+.navigation__link:focus-visible {
+  outline: 2px solid #d98245;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
 @media screen and (max-width: 650px) {
   .navigation {
     gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation__link {
+    transition: none;
   }
 }

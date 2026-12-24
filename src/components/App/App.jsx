@@ -5,14 +5,18 @@ import Header from '../Header/Header';
 import Main from '../Main/Main';
 import RecipeDetails from '../../pages/RecipeDetails/RecipeDetails';
 import Favorites from '../../pages/Favorites/Favorites';
-import './App.css';
 import Footer from '../Footer/Footer';
 import NotFound from '../../pages/NotFound/NotFound';
+import './App.css';
 
 function App() {
   const [favorites, setFavorites] = useState(() => {
-    const savedFavorites = localStorage.getItem('recipeFavorites');
-    return savedFavorites ? JSON.parse(savedFavorites) : [];
+    try {
+      const savedFavorites = localStorage.getItem('recipeFavorites');
+      return savedFavorites ? JSON.parse(savedFavorites) : [];
+    } catch {
+      return [];
+    }
   });
 
   useEffect(() => {
@@ -67,7 +71,8 @@ function App() {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
-    <Footer/>
+
+      <Footer />
     </div>
   );
 }
